@@ -174,7 +174,7 @@ run;
 data percentChanges;
 	set sorted;
 	by Incident_SubCategory notsorted;
-	Percent_Change = round((Count - lag(Count)) / Count * 100, .01); 
+	Percent_Change = round((Count - lag(Count)) / lag(Count) * 100, .01); 
 	if first.Incident_SubCategory then Percent_Change = 0;
 	drop Count;
 run;
